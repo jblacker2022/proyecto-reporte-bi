@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Procesar Documentos</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+#overlay {
+	position: fixed;
+	background: rgba(0, 0, 0, 0.8);
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+}
+</style>
+
+</head>
+<body>
+	<div id="overlay"></div>
+	<div class="container">
+		<div class="row mt-5">
+			<div class="col-sm-6">
+				<div class="card">
+					<div class="card-body">
+						<h5 class="card-title">Buscar por Dni</h5>
+						<p class="card-text">Genera el reporte ingresando el dni de
+							cliente.</p>
+						<a th:href="@{/dni}" class="btn btn-success">Ir</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-6">
+				<div class="card">
+					<div class="card-body">
+						<h5 class="card-title">Generar reporte masivo</h5>
+						<p class="card-text">Genera el reporte de los clientes por Agencia.</p>
+
+						<a th:href="@{/masivo}" class="btn btn-success">Ir</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</div>
+	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+	<script
+		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+	<script>
+		function Procesar(){
+			$('#content').html('Un momento, por favor...');
+			$('#btnProcesar').prop('disabled', true).text('Procesando..');
+			let dni=$('#itDni').val();
+			window.location.href = "/vista-reporte-dni/"+dni;
+		}
+	</script>
+</body>
+</html>

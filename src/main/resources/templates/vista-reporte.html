@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title></title>
+<style>
+table thead tr th {
+	font-size: 11px;
+	width: 1%;
+}
+
+table tbody tr td {
+	font-size: 11px;
+	width: 1%;
+}
+
+@media print {
+	.saltoDePagina {
+		display: block;
+		page-break-before: always;
+	}
+}
+</style>
+</head>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+<body>
+	<div class="container my-5 saltoDePagina"
+		th:if="${data.listaDataImprimir == null }">
+		<h2>No existen registros para imprimir</h2>
+		<a th:href="@{/}">Retornar</a>
+	</div>
+	<div class="container my-5 saltoDePagina"
+		th:each="data : ${data.listaDataImprimir}">
+		<div class="row my-2">
+			<div class="col-8">
+				<label><Strong>Datos</Strong></label>
+				<table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<!--  <th>RELACIÓN</th> -->
+							<th style="width: 25%">NOMBRE</th>
+							<th>DNI</th>
+							<!--  <th>CALIFICACIÓN</th> -->
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.datoCliente.empty}">
+							<td colspan="4">SIN DATO DE CLIENTE</td>
+						</tr>
+						<tr th:each="cliente, itemStat : ${data.datoCliente}">
+							<!--  <td th:text="${cliente.getRelacion()}"></td>-->
+							<td th:text="${cliente.getNombre()}"></td>
+							<td th:text="${cliente.getDni()}"></td>
+							<!--<td th:text="${cliente.getCalificacion()}"></td>-->
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="col-1" style="margin-left: 80px">
+				<img th:src="@{/img/logo.jpg}" />
+			</div>
+		</div>
+		
+		<!-- <div class="row my-2">
+			<div class="col-12">
+				<label><strong>Históricos con ProEmpresa</strong> </label>
+				<table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th style="width: 10%">TIPO EMPRESA</th>
+							<th style="width: 5%">AGENCIA</th>
+							<th style="width: 5%">REGIÓN</th>
+							<th>RANGO DESEMBOLSADO</th>
+							<th>ESTADO CIVIL</th>
+							<th>EDAD</th>
+							<th>FECHA DESEMBOLSO</th>
+							<th>IMP DESEMBOLSADO</th>
+							<th>NUM DÍAS PROM ATRASADO</th>
+							<th>NUM TOT CUOTAS</th>
+							<th style="width: 5%">FECHA ULT PAGO</th>
+						</tr>
+					<thead>
+					<tbody>
+						<tr th:if="${data.datoHistorico.empty}">
+							<td colspan="4">SIN DATOS HISTORICOS</td>
+						</tr>
+						<tr th:each="historico,itemStat : ${data.datoHistorico}">
+							<td th:text="${historico.getTipoEmpresa()}"></td>
+							<td th:text="${historico.getAgencia()}"></td>
+							<td th:text="${historico.getRegion()}"></td>
+							<td th:text="${historico.getRangoDesembolso()}"></td>
+							<td th:text="${historico.getEstadoCivil()}"></td>
+							<td th:text="${historico.getEdad()}"></td>
+							<td th:text="${historico.getFecDesembolso()}"></td>
+							<td th:text="${historico.getImpDesembolso()}"></td>
+							<td th:text="${historico.getNumDiasPromAtrasado()}"></td>
+							<td th:text="${historico.getNumTotCuotas()}"></td>
+							<td th:text="${historico.getFecUltimoPago()}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div> -->
+		
+		<div class="row my-3">
+			<div class="col-12">
+				<label><strong>Ultimo Credito</strong></label>
+				<table class="table table-sm table-bordered">
+					<thead style="background-color: #32B232">
+						<tr>
+							<!--  <th style="width: 13%;">TIPO DE CREDITO</th>
+							<th style="width: 5%;">COD CREDITO</th>
+							<th style="width: 5%;">SITUACION SAFI</th>
+							<th style="width: 5%;">DESEMBOLOSO</th>
+							<th style="width: 15%;">CAPITAL</th>
+							<th style="width: 15%;">IMP_SAL_INT_COMP</th>
+							<th style="width: 15%;">IMP_SAL_INT_DEVEN</th>
+							<th style="width: 15%;">CUOTAS</th>
+							<th style="width: 15%;">CUOTA PEN</th>
+							<th style="width: 15%;">CUOTA PAG</th>
+							<th style="width: 15%;">NUM DE CREDITO</th>
+							<th style="width: 15%;">NUM DIAS MOROSO</th>
+							-->
+							<th style="width: 5%;">TIPO_EMPRESA</th>
+							<th style="width: 5%;">NOM_AGENCIA</th>
+							<th style="width: 5%;">FECHA_DESEMBOLSO</th>
+							<th style="width: 5%;">RANGO_DESEMBOLSADO</th>
+							<th style="width: 5%;">IMP_DESEMBOLSADO</th>
+							<th style="width: 5%;">EDAD</th>
+							<th style="width: 5%;">FECHA_ULTIMO_PAGO</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.creditoVigente.empty}">
+							<td colspan="4">SIN DATOS EN ULTIMA VISITA BASTA YA</td>
+						</tr>
+						<tr th:each="visita,itemStat : ${data.creditoVigente}">
+							<td th:text="${visita.getTipoCredito()}"></td>
+							<td th:text="${visita.getCredito()}"></td>
+							<td th:text="${visita.getSituacion()}"></td>
+							<td th:text="${visita.getDesembolso()}"></td>
+							<td th:text="${visita.getCapital()}"></td>
+							<td th:text="${visita.getSaldoCompensatorio()}"></td>
+							<td th:text="${visita.getSaldoDevengado()}"></td>
+							<!--  <td th:text="${visita.getCuotas()}"></td>
+							<td th:text="${visita.getCuotaPendiente()}"></td>
+							<td th:text="${visita.getCuotaPagada()}"></td>
+							<td th:text="${visita.getNumCreditos()}"></td>
+							<td th:text="${visita.getNumMoroso()}"></td>-->
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		
+		<div class="row my-2">
+			<div class="col-12">
+				<label><strong>Deuda Total Soles</strong></label>
+				<table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th>AÑO</th>
+							<th>01</th>
+							<th>02</th>
+							<th>03</th>
+							<th>04</th>
+							<th>05</th>
+							<th>06</th>
+							<th>07</th>
+							<th>08</th>
+							<th>09</th>
+							<th>10</th>
+							<th>11</th>
+							<th>12</th>
+							<th>>MONTO</th>
+							<th style="width: 20%">NOM EMPRESA</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.datoDeudaTotal.empty}">
+							<td colspan="15">SIN DATOS DEUDA TOTAL</td>
+						</tr>
+						<tr th:each="deuda,itemStat : ${data.datoDeudaTotal}">
+							<td style="text-align: right;" th:text="${deuda.getAnio()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getUno()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getDos()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getTres()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getCuatro()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getCinco()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getSeis()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getSiete()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getOcho()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getNueve()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getDiez()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getOnce()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getDoce()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getMayorMonto()}"></td>
+							<td style="text-align: right;" th:text="${deuda.getNomEmpresa()}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="row my-2">
+			<div class="col-6">
+				<label><strong>Calificación RCC</strong></label>
+				<table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th>AÑO</th>
+							<th>01</th>
+							<th>02</th>
+							<th>03</th>
+							<th>04</th>
+							<th>05</th>
+							<th>06</th>
+							<th>07</th>
+							<th>08</th>
+							<th>09</th>
+							<th>10</th>
+							<th>11</th>
+							<th>12</th>
+							<th>CALIFICACIÓN</th>
+						</tr>
+					<thead>
+					<tbody>
+						<tr th:if="${data.datoCalificionRcc.empty}">
+							<td colspan="14">SIN DATOS CALIFICACION RCC</td>
+						</tr>
+						<tr th:each="calificacionrcc,itemStat : ${data.datoCalificionRcc}">
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getAnio()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getUno()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getDos()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getTres()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getCuatro()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getCinco()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getSeis()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getSiete()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getOcho()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getNueve()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getDiez()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getOnce()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getDoce()}"></td>
+							<td style="text-align: right;"
+								th:text="${calificacionrcc.getCalificacion()}"></td>
+						</tr>
+					</tbody>
+				</table>
+				<table>
+					<thead>
+						<tr>
+							<th>0: Nomal</th>
+							<th>1: CPP</th>
+							<th>2: Deficiente</th>
+							<th>3: Dudoso</th>
+							<th>4: Perdida</th>
+						</tr>
+					</thead>
+				</table>
+			</div>
+			<div class="col-6">
+				<label><strong>Cantidad Empresas</strong></label>
+				<table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th>AÑO</th>
+							<th>01</th>
+							<th>02</th>
+							<th>03</th>
+							<th>04</th>
+							<th>05</th>
+							<th>06</th>
+							<th>07</th>
+							<th>08</th>
+							<th>09</th>
+							<th>10</th>
+							<th>11</th>
+							<th>12</th>
+							<th>>CANTIDAD</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.datoCantidadEmpresa.empty}">
+							<td colspan="14">SIN DATOS CANTIDAD EMPRESA</td>
+						</tr>
+						<tr
+							th:each="cantidadempresa,itemStat : ${data.datoCantidadEmpresa}">
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getAnio()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getUno()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getDos()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getTres()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getCuatro()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getCinco()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getSeis()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getSiete()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getOcho()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getNueve()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getDiez()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getOnce()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getDoce()}"></td>
+							<td style="text-align: right;"
+								th:text="${cantidadempresa.getMayorCantidad()}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="row my-3">
+			<div class="col-8">
+				<label><strong>RCC</strong></label>
+				<table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th style="width: 5%">NOM EMPRESA</th>
+							<th>SALDO</th>
+							<th>COD CUENTA</th>
+							<th style="width: 5%">TIPO CREDITO</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.datoTipoCuentaUltimoPeriodo.empty}">
+							<td colspan="4">SIN DATOS CUENTA ULTIMO PERIODO</td>
+						</tr>
+						<tr
+							th:each="cuentaultimoperiodo,itemStat : ${data.datoTipoCuentaUltimoPeriodo}">
+							<td th:text="${cuentaultimoperiodo.getNomEmpresa()}"></td>
+							<td th:text="${cuentaultimoperiodo.getSaldo()}"></td>
+							<td th:text="${cuentaultimoperiodo.getCodCuota()}"></td>
+							<td th:text="${cuentaultimoperiodo.getTipoCredito()}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="col-4">
+				<label style="color: #FFFFFF"></label>
+				<!--  <table class="table table-sm table-bordered" style="width: 100%">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th>DEUDA LABORAL</th>
+							<th>DEUDA TRIBUTARIA</th>
+							<th>CREDITO HIPOTECARIO</th>
+							<th>CREDITO VEHICULAR</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.datoDeudaLaboral.empty}">
+							<td colspan="4">SIN DATOS</td>
+						</tr>
+						<tr th:each="deudaLaboral : ${data.datoDeudaLaboral}">
+							<td style="text-align: right;"
+								th:text="${deudaLaboral.getDeudaLaboral()}"></td>
+							<td style="text-align: right;"
+								th:text="${deudaLaboral.getDeudaTributaria()}"></td>
+							<td style="text-align: right;"
+								th:text="${deudaLaboral.getCreditoHipotecario()}"></td>
+							<td style="text-align: right;"
+								th:text="${deudaLaboral.getCreditoVehicular()}"></td>
+						</tr>
+					</tbody>
+				</table>-->
+			</div>
+		</div>
+		<!--<div class="row my-3">
+			<div class="col-12">
+				  <label><strong>Dirección de Cliente</strong></label>
+				<table class="table table-sm table-bordered">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th>TIPO</th>
+							<th style="width: 15%;">DIRECCIÓN</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.datoDireccion.empty}">
+							<td colspan="4">SIN DATOS EN DIRECCIÓN</td>
+						</tr>
+						<tr th:each="datoDireccion,itemStat : ${data.datoDireccion}">
+							<td th:text="${datoDireccion.getTipo()}"></td>
+							<td th:text="${datoDireccion.getDireccion()}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>-->
+		<div class="row my-3">
+			<div class="col-12">
+				<label><strong>Ultima Visita Basta Ya - 3 Meses</strong></label>
+				<table class="table table-sm table-bordered">
+					<thead style="background-color: #32B232">
+						<tr>
+							<th>SUPERVISOR</th>
+							<th>FECHA</th>
+							<th style="width: 15%;">TIPO SUPERVICION</th>
+							<th style="width: 15%;">OBSERVACIONES CREDITO</th>
+							<th style="width: 15%;">COMENTARIOS</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:if="${data.ultimaVisitaBastaYa.empty}">
+							<td colspan="4">SIN DATOS EN ULTIMA VISITA BASTA YA</td>
+						</tr>
+						<tr th:each="visita,itemStat : ${data.ultimaVisitaBastaYa}">
+							<td th:text="${visita.getSupervisor()}"></td>
+							<td th:text="${visita.getFecha()}"></td>
+							<td th:text="${visita.getTipoSupervisor()}"></td>
+							<td th:text="${visita.getObservacionCredito()}"></td>
+							<td th:text="${visita.getComentarios()}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		
+	</div>
+	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+	<script
+		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

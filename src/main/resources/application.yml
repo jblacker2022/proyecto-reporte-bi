@@ -1,0 +1,65 @@
+app:
+  name: service-reporte-bi
+  jwtSecret:  RfUjXn2r5u7x!A%D*G-KaPdSgVkYp3s6v9y/B?E(H+MbQeThWmZq4t7w!z%C&F)J
+  jwtExpiration : 20000000 #5horas 
+  userClient: front-end-reporte-bi
+  userPassword: secret-reporte-bi
+  password : password
+  refresh_token: refresh_token
+
+  #PRODUCCION
+  userSearchFilter: (sAMAccountName={0})
+  userSearchBase: dc=proempresa,dc=com,dc=pe
+  groupSearchBase: OU=proempresa,DC=proempresa,dc=com,dc=pe
+  groupSearchFilter: (member={0})
+  url: ldap://192.168.100.10
+  port : 389
+  managerDn: CN=USUARIO GOOGLE,OU=SERVICIOS,OU=PROEMPRESA,DC=PROEMPRESA,DC=COM,DC=PE
+  managerPassword: Peru2014
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+server:
+  port: '4500'
+
+spring:
+ 
+  http:
+    encoding:
+      force: false  
+      force-request: false
+  jmx:
+    default-domain: test
+    enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    database-platform: org.hibernate.dialect.SQLServer2012Dialect
+    
+
+  datasource:
+    url: jdbc:sqlserver://192.168.100.77\SVRMSSQL;databaseName=H_RCC_HIST
+    username: BI
+    password: Peru2014
+
+    driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      maximum-pool-size: 30
+      pool-name: namePool
+      
+      
+  thymeleaf:    cache: false
+    mode: HTML5
+    encoding: UTF-8
+  #jackson:
+    #default-property-inclusion: NON_NULL
+   
+    #serialization:
+      #fail-on-self-references: false
+        
+ 
